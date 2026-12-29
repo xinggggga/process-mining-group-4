@@ -1,0 +1,131 @@
+schema_version: 1
+datasets:
+- dataset_id: sepsis_cases
+  file_path: datasets/Sepsis Cases - Event Log_1_all/Sepsis Cases - Event Log.xes
+  dataset_family: sepsis
+  domain: healthcare
+  split: train
+  enabled: false
+- dataset_id: hospital_billing
+  file_path: datasets/Hospital Billing - Event Log_1_all/Hospital Billing - Event
+    Log.xes
+  dataset_family: hospital_billing
+  domain: healthcare
+  split: train
+  enabled: false
+- dataset_id: road_traffic_fines
+  file_path: datasets/Road Traffic Fine Management Process_1_all/Road_Traffic_Fine_Management_Process.xes
+  dataset_family: road_traffic_fines
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2012
+  file_path: datasets/BPI Challenge 2012_1_all/BPI_Challenge_2012.xes
+  dataset_family: bpi_2012
+  domain: finance
+  split: train
+  enabled: false
+- dataset_id: bpi_2013_closed_problems
+  file_path: null
+  dataset_family: bpi_2013
+  domain: it_service_management
+  split: train
+  enabled: false
+- dataset_id: bpi_2013_incidents
+  file_path: datasets/expanded/bpi_2013_incidents/BPI_Challenge_2013_incidents.xes
+  dataset_family: bpi_2013
+  domain: it_service_management
+  split: train
+  enabled: false
+- dataset_id: bpi_2013_open_problems
+  file_path: datasets/expanded/bpi_2013_open_problems/BPI_Challenge_2013_open_problems.xes
+  dataset_family: bpi_2013
+  domain: it_service_management
+  split: train
+  enabled: false
+- dataset_id: bpi_2015_municipality_1
+  file_path: datasets/BPI Challenge 2015 Municipality 1_1_all/BPIC15_1.xes
+  dataset_family: bpi_2015
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2015_municipality_2
+  file_path: datasets/BPI Challenge 2015 Municipality 2_1_all/BPIC15_2.xes
+  dataset_family: bpi_2015
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2015_municipality_3
+  file_path: datasets/BPI Challenge 2015 Municipality 3_1_all/BPIC15_3.xes
+  dataset_family: bpi_2015
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2015_municipality_4
+  file_path: datasets/BPI Challenge 2015 Municipality 4_1_all/BPIC15_4.xes
+  dataset_family: bpi_2015
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2015_municipality_5
+  file_path: datasets/BPI Challenge 2015 Municipality 5_1_all/BPIC15_5.xes
+  dataset_family: bpi_2015
+  domain: public_administration
+  split: train
+  enabled: false
+- dataset_id: bpi_2017
+  file_path: null
+  dataset_family: bpi_2017
+  domain: finance
+  split: train
+  enabled: false
+- dataset_id: bpi_2019
+  file_path: datasets/BPI_Challenge_2019.xes
+  dataset_family: bpi_2019
+  domain: procurement
+  split: train
+  enabled: false
+- dataset_id: bpi_2020_domestic_declarations
+  file_path: null
+  dataset_family: bpi_2020
+  domain: travel_expenses
+  split: train
+  enabled: false
+- dataset_id: bpi_2020_international_declarations
+  file_path: null
+  dataset_family: bpi_2020
+  domain: travel_expenses
+  split: train
+  enabled: false
+- dataset_id: bpi_2020_prepaid_travel_cost
+  file_path: datasets/expanded/bpi_2020_prepaid_travel_cost/PrepaidTravelCost.xes
+  dataset_family: bpi_2020
+  domain: travel_expenses
+  split: train
+  enabled: false
+- dataset_id: bpi_2020_request_for_payment
+  file_path: datasets/expanded/bpi_2020_request_for_payment/RequestForPayment.xes
+  dataset_family: bpi_2020
+  domain: travel_expenses
+  split: train
+  enabled: false
+- dataset_id: bpi_2020_travel_permits
+  file_path: null
+  dataset_family: bpi_2020
+  domain: travel_expenses
+  split: train
+  enabled: false
+- dataset_id: helpdesk
+  file_path: datasets/expanded/helpdesk/Helpdesk.xes
+  dataset_family: helpdesk
+  domain: it_service_management
+  split: train
+  enabled: false
+- dataset_id: wabo_receipt_phase
+  # Original source has no event timestamps. The synthetic file preserves each
+  # trace's activity order with one-second increments; do not use it for time analysis.
+  file_path: datasets/expanded/wabo_receipt_phase/receipt_phase_synthetic_time.xes
+  dataset_family: wabo
+  domain: public_administration
+  split: train
+  enabled: true
