@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "original_rows_preserved": 6209,
+  "original_columns_preserved": 29,
+  "feature_columns": 98,
+  "log_rows": 211,
+  "feature_timing_rows": 362564,
+  "feature_timing_scopes": {
+    "event_log": 8651,
+    "process_model": 229733,
+    "log_model": 124180
+  },
+  "simulation_artifacts": 6209,
+  "simulation_runs": 6209000,
+  "total_worker_runtime_seconds": 592.8825856160256,
+  "actual_elapsed_seconds": 183.637478,
+  "worker_runtime_sum_verified": true,
+  "shared_preparation_links_verified": true,
+  "nonfinite_csv_values_rejected": true
+}

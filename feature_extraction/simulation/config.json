@@ -1,0 +1,12 @@
+{
+  "sampling_strategy": "uniform_random",
+  "n_simulations": 1000,
+  "max_visible_events": 200,
+  "max_total_firing_steps": 2000,
+  "random_seed": 42,
+  "final_marking_policy": "exact_match",
+  "reset_marking_per_run": true,
+  "include_silent_transitions": true,
+  "record_incomplete_runs": true,
+  "record_stop_reason": true
+}

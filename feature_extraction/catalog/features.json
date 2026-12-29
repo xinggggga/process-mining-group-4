@@ -1,0 +1,979 @@
+{
+  "n_traces": {
+    "meaning": "Number of cases",
+    "catalog_group": "Simple Statistics",
+    "formula": "N = number of traces",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/simple_stats.py",
+    "group": "event_log"
+  },
+  "n_events": {
+    "meaning": "Number of events",
+    "catalog_group": "Simple Statistics",
+    "formula": "M = sum_i len(trace_i)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/simple_stats.py",
+    "group": "event_log"
+  },
+  "ratio_variants_per_number_of_traces": {
+    "meaning": "Ratio variants per number of traces",
+    "catalog_group": "Simple Statistics",
+    "formula": "V / N, where V = number of distinct activity-sequence variants and N = number of traces",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. Zero denominator returns 0 in the current implementation.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/simple_stats.py",
+    "group": "event_log"
+  },
+  "trace_len_min": {
+    "meaning": "Trace lengthminimum",
+    "catalog_group": "Trace Length",
+    "formula": "X=[len(trace_i)]; min(X)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "trace_len_max": {
+    "meaning": "Trace lengthmaximum",
+    "catalog_group": "Trace Length",
+    "formula": "X=[len(trace_i)]; max(X)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "trace_len_median": {
+    "meaning": "Trace lengthmedian",
+    "catalog_group": "Trace Length",
+    "formula": "X=[len(trace_i)]; median(X)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "trace_len_iqr": {
+    "meaning": "Trace lengthinterquartile range",
+    "catalog_group": "Trace Length",
+    "formula": "X=[len(trace_i)]; Q75(X)-Q25(X)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "trace_len_skewness": {
+    "meaning": "Trace lengthskewness",
+    "catalog_group": "Trace Length",
+    "formula": "X = [len(trace_i)]; mean((x-mean(X))^3) / mean((x-mean(X))^2)^(3/2)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "trace_len_coefficient_variation": {
+    "meaning": "Trace lengthcoefficient of variation",
+    "catalog_group": "Trace Length",
+    "formula": "X=[len(trace_i)]; std(X,ddof=0)/mean(X)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X. Zero mean returns 0.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_length.py",
+    "group": "event_log"
+  },
+  "ratio_most_common_variant": {
+    "meaning": "Most-common variant coverage",
+    "catalog_group": "Trace Variants",
+    "formula": "max(c_v) / N, where c_v is the count of variant v",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. Zero denominator returns 0 in the current implementation.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_variant.py",
+    "group": "event_log"
+  },
+  "rel_coverage_variants": {
+    "meaning": "Rel coverage variants",
+    "catalog_group": "Trace Variants",
+    "formula": "K / V, where K is the number of most frequent variants covering 80% of traces",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. Zero denominator returns 0 in the current implementation.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_variant.py",
+    "group": "event_log"
+  },
+  "skewness_variant_occurrence": {
+    "meaning": "Skewness variant occurrence",
+    "catalog_group": "Trace Variants",
+    "formula": "X = [c_v]; mean((x-mean(X))^3) / mean((x-mean(X))^2)^(3/2)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X=[c_v]; m=V. Population standard deviation; biased central-moment skewness and Fisher excess kurtosis. Empty X gives NA; zero variance gives NA for skewness/kurtosis.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/trace_variant.py",
+    "group": "event_log"
+  },
+  "n_unique_activities": {
+    "meaning": "N unique activities",
+    "catalog_group": "Activities",
+    "formula": "X = activity occurrence counts; len(X)",
+    "notes": "See the calculation method and implementation source for applicability details.",
+    "source_paper": "Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/activities.py",
+    "group": "event_log"
+  },
+  "activities_std": {
+    "meaning": "Activities std",
+    "catalog_group": "Activities",
+    "formula": "X = [activity occurrence counts]; sqrt(sum((x-mean(X))^2)/len(X)), population standard deviation",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/activities.py",
+    "group": "event_log"
+  },
+  "activities_skewness": {
+    "meaning": "Activities skewness",
+    "catalog_group": "Activities",
+    "formula": "X = [activity occurrence counts]; mean((x-mean(X))^3)/mean((x-mean(X))^2)^(3/2)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Using Meta-learning to Recommend Process Discovery Methods (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/activities.py",
+    "group": "event_log"
+  },
+  "n_unique_start_activities": {
+    "meaning": "N unique start activities",
+    "catalog_group": "Start Activities",
+    "formula": "X = case counts by first activity; len(X)",
+    "notes": "Empty traces contribute no first/last activity; only observed categories are included.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/start_activities.py",
+    "group": "event_log"
+  },
+  "start_activities_std": {
+    "meaning": "Start activities std",
+    "catalog_group": "Start Activities",
+    "formula": "X = [case counts by first activity]; sqrt(sum((x-mean(X))^2)/len(X)), population standard deviation",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X. Empty traces contribute no first/last activity; only observed categories are included.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/start_activities.py",
+    "group": "event_log"
+  },
+  "n_unique_end_activities": {
+    "meaning": "N unique end activities",
+    "catalog_group": "End Activities",
+    "formula": "X = case counts by last activity; len(X)",
+    "notes": "Empty traces contribute no first/last activity; only observed categories are included.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/end_activities.py",
+    "group": "event_log"
+  },
+  "end_activities_std": {
+    "meaning": "End activities std",
+    "catalog_group": "End Activities",
+    "formula": "X = [case counts by last activity]; sqrt(sum((x-mean(X))^2)/len(X)), population standard deviation",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X. Empty traces contribute no first/last activity; only observed categories are included.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/end_activities.py",
+    "group": "event_log"
+  },
+  "eventropy_trace": {
+    "meaning": "Eventropy trace",
+    "catalog_group": "Entropies",
+    "formula": "p_v=c_v/N; H=-sum_{v:c_v>0} p_v*log2(p_v)",
+    "notes": "N = number of cases; V = number of distinct complete activity sequences; c_v = case count of variant v; A = set of observed activity labels. Preserve event order and repeated labels. Unit: bits. Empty log gives 0; retain full precision.",
+    "source_paper": "Using Meta-learning to Recommend Process Discovery Methods (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/eventropies.py",
+    "group": "event_log"
+  },
+  "distinct_activities_max": {
+    "meaning": "Distinct activities max",
+    "catalog_group": "Distinct Activities",
+    "formula": "X = [number of distinct activities per trace]; max(X)",
+    "notes": "X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/distinct_activities.py",
+    "group": "event_log"
+  },
+  "distinct_activities_std": {
+    "meaning": "Distinct activities std",
+    "catalog_group": "Distinct Activities",
+    "formula": "X = [number of distinct activities per trace]; sqrt(sum((x-mean(X))^2)/len(X)), population standard deviation",
+    "notes": "X contains one value per trace or per observed category as specified; m=len(X). Empty X gives NA. Standard deviation uses ddof=0; skewness and excess kurtosis use biased central moments and are NA for zero variance. Quantiles use linear interpolation at position (m-1)*p in sorted X.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/distinct_activities.py",
+    "group": "event_log"
+  },
+  "event_density": {
+    "meaning": "Event density",
+    "catalog_group": "Distinct Activities",
+    "formula": "(sum_i |set(trace_i)|)/(sum_i len(trace_i))",
+    "notes": "Same as the ratio of the two trace-level means; return 0 when total event count is 0.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/distinct_activities.py",
+    "group": "event_log"
+  },
+  "avg_traces_with_loop": {
+    "meaning": "Avg traces with loop",
+    "catalog_group": "Repetitions",
+    "formula": "n_traces_with_loop/N",
+    "notes": "A loop segment is a maximal run of the same activity of length r>=2. Its size is r-1. Let l_i be the number of such segments in trace i. Maxima and mean loop size return 0 if no loops exist.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/repetitions.py",
+    "group": "event_log"
+  },
+  "avg_loops_per_trace": {
+    "meaning": "Avg loops per trace",
+    "catalog_group": "Repetitions",
+    "formula": "sum_i l_i/N",
+    "notes": "A loop segment is a maximal run of the same activity of length r>=2. Its size is r-1. Let l_i be the number of such segments in trace i. Maxima and mean loop size return 0 if no loops exist.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/repetitions.py",
+    "group": "event_log"
+  },
+  "max_loops_per_trace": {
+    "meaning": "Max loops per trace",
+    "catalog_group": "Repetitions",
+    "formula": "max_i(loop-segment count in trace_i)",
+    "notes": "A loop segment is a maximal run of the same activity of length r>=2. Its size is r-1. Let l_i be the number of such segments in trace i. Maxima and mean loop size return 0 if no loops exist.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/repetitions.py",
+    "group": "event_log"
+  },
+  "number_of_successions": {
+    "meaning": "Number of successions",
+    "catalog_group": "Comparison-based",
+    "formula": "number of distinct adjacent ordered activity pairs across traces",
+    "notes": "See the calculation method and implementation source for applicability details.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/comparison_based.py",
+    "group": "event_log"
+  },
+  "max_node_degree_dfg": {
+    "meaning": "Max node degree dfg",
+    "catalog_group": "DFG-based",
+    "formula": "max_v(in_degree(v) + out_degree(v))",
+    "notes": "G=(U,E) is the unweighted directed log DFG, with collision-free synthetic START and END nodes and edges. n=|U|, m=|E|, including boundaries. Preserve event order, retain self-loops, and collapse duplicate edges. Current undefined ratio convention returns 0.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/dfg_based.py",
+    "group": "event_log"
+  },
+  "density_dfg": {
+    "meaning": "DFGdensity",
+    "catalog_group": "DFG-based",
+    "formula": "|{(u,v) in E: u != v}| / (n * (n-1))",
+    "notes": "User override: exclude self-loop edges from the density numerator. Use the unweighted directed DFG with collision-free START/END boundary nodes and edges; n includes boundaries and all observed activities. Collapse duplicate edges. Zero denominator returns 0. Self-loops are retained for other DFG features.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/dfg_based.py",
+    "group": "event_log",
+    "catalog_formula": "m / (n * (n-1))",
+    "catalog_notes": "G=(U,E) is the unweighted directed log DFG, with collision-free synthetic START and END nodes and edges. n=|U|, m=|E|, including boundaries. Preserve event order, retain self-loops, and collapse duplicate edges. Current undefined ratio convention returns 0.",
+    "definition_override": "User request: density_dfg 排除self_loop"
+  },
+  "cyclicity_dfg": {
+    "meaning": "Cyclicity dfg",
+    "catalog_group": "DFG-based",
+    "formula": "sum_{C in SCC(G), |C|>1}|C|/n",
+    "notes": "G=(U,E) is the unweighted directed log DFG, with collision-free synthetic START and END nodes and edges. n=|U|, m=|E|, including boundaries. Preserve event order, retain self-loops, and collapse duplicate edges. Current undefined ratio convention returns 0. Singleton self-loops are excluded by this adopted definition.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/dfg_based.py",
+    "group": "event_log"
+  },
+  "sequentiality_ratio_dfg": {
+    "meaning": "Sequentiality ratio dfg",
+    "catalog_group": "DFG-based",
+    "formula": "|{(u,v) in E: indeg(u)<2, outdeg(u)<2, indeg(v)<2, outdeg(v)<2}|/n",
+    "notes": "G=(U,E) is the unweighted directed log DFG, with collision-free synthetic START and END nodes and edges. n=|U|, m=|E|, including boundaries. Preserve event order, retain self-loops, and collapse duplicate edges. Current undefined ratio convention returns 0. The denominator is node count, not edge count.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/dfg_based.py",
+    "group": "event_log"
+  },
+  "separability_ratio_dfg": {
+    "meaning": "Separability ratio dfg",
+    "catalog_group": "DFG-based",
+    "formula": "|articulation_points(undirected(G))|/n",
+    "notes": "G=(U,E) is the unweighted directed log DFG, with collision-free synthetic START and END nodes and edges. n=|U|, m=|E|, including boundaries. Preserve event order, retain self-loops, and collapse duplicate edges. Current undefined ratio convention returns 0.",
+    "source_paper": "Fig4PM: A Library for Calculating Event Log Measures (2021); FEEED: Feature Extraction from Event Data (2024)",
+    "implementation_source": "https://github.com/andreamalhera/feeed/blob/3f9f45e3341bb5c7afee396eade3da923c22ee91/feeed/complexity/dfg_based.py",
+    "group": "event_log"
+  },
+  "log_activity_entropy_normalized": {
+    "meaning": "Experimental log feature: Entropy divided by log2(number of observed activity categories); 0 for <=1 category",
+    "catalog_group": "Experimental Log",
+    "formula": "p_k=c_k/sum_j c_j; H=-sum_{k:c_k>0}p_k*log2(p_k); result=H/log2(K)",
+    "notes": "Categories: activity labels, weighted by event counts. K=number of observed categories. Return 0 for K<=1.",
+    "source_paper": "Paper-concept-derived metric; Back, Debois & Slaats, \"Entropy as a Measure of Log Variability\"; https://researcher.itu.dk/ws/portalfiles/portal/84223381/entropy_as_a_measure_of_log_variability_canonical.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "event_log"
+  },
+  "log_dfg_entropy_normalized": {
+    "meaning": "Experimental log feature: Entropy divided by log2(number of observed dfg categories); 0 for <=1 category",
+    "catalog_group": "Experimental Log",
+    "formula": "p_k=c_k/sum_j c_j; H=-sum_{k:c_k>0}p_k*log2(p_k); result=H/log2(K)",
+    "notes": "Categories: observed adjacent ordered activity pairs, weighted by occurrence counts; no synthetic boundaries. K=number of observed categories. Return 0 for K<=1.",
+    "source_paper": "Paper-concept-derived metric; Back, Debois & Slaats, \"Entropy as a Measure of Log Variability\"; https://researcher.itu.dk/ws/portalfiles/portal/84223381/entropy_as_a_measure_of_log_variability_canonical.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "event_log"
+  },
+  "log_top_activity_event_fraction": {
+    "meaning": "Experimental log feature: top activity event fraction",
+    "catalog_group": "Experimental Log",
+    "formula": "max_a c_a/M",
+    "notes": "N=all cases; M=all events; c_a=activity occurrence count; f_ab=adjacent-pair occurrence count without boundaries. Zero denominator returns 0.",
+    "source_paper": "Implementation adaptation of a paper metric; Fig4PM, \"A Library for Calculating Event Log Measures\"; https://ceur-ws.org/Vol-3098/demo_196.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "event_log"
+  },
+  "df_singleton_share": {
+    "meaning": "Share of directly-follows pairs observed only once (rare, possibly noisy behaviour)",
+    "catalog_group": "Experimental Log",
+    "formula": "f1(directly-follows pairs) / |D_L|",
+    "notes": "Replaces an arbitrary frequency threshold.",
+    "source_paper": "Kabierski, M., Richter, M., & Weidlich, M. (2023). Addressing the log representativeness problem using species discovery. ICPM 2023. https://doi.org/10.1109/ICPM60904.2023.10272004",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log",
+    "implementation_notes": "Distinct observed adjacent pairs without boundaries, including self-loops. Count categories with occurrence frequency exactly 1; zero denominator gives 0."
+  },
+  "log_parallel_pair_ratio": {
+    "meaning": "Share of activity pairs observed in both orders (footprint parallel relation)",
+    "catalog_group": "Experimental Log",
+    "formula": "|{(a,b) : a>b and b>a}| / |A|^2",
+    "notes": "Causal pairs are already covered by number_of_ties.",
+    "source_paper": "van der Aalst, W.M.P. (2016). Process Mining: Data Science in Action (2nd ed.). https://doi.org/10.1007/978-3-662-49851-4",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log",
+    "implementation_notes": "Use ordered pairs in A x A without boundaries. Both (a,b) and (b,a) contribute for a bidirectional relation; a self-loop contributes the diagonal pair once. Zero denominator gives 0."
+  },
+  "variant_completeness": {
+    "meaning": "Observed variants divided by the estimated total number of variants (Chao1)",
+    "catalog_group": "Experimental Log",
+    "formula": "S_obs / (S_obs + f1*(f1-1)/(2*(f2+1)))",
+    "notes": "Bias-corrected abundance-based Chao1 for all f2 values (not only f2=0). Categories are complete trace variants, including empty traces. Empty species collection yields NaN.",
+    "source_paper": "Kabierski, M., Richter, M., & Weidlich, M. (2023). Addressing the log representativeness problem using species discovery. ICPM 2023. https://doi.org/10.1109/ICPM60904.2023.10272004",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "V / S_chao1, S_chao1 = V + f1^2/(2 f2) (bias-corrected form if f2 = 0)",
+    "catalog_notes": "f1/f2 = variants seen once/twice. Abundance-based Chao1 as used by SpeciAL4PM.",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log"
+  },
+  "variant_coverage": {
+    "meaning": "Estimated probability mass covered by the observed variants",
+    "catalog_group": "Experimental Log",
+    "formula": "1 - (f1/n) * (1 - 2*f2/((n-1)*f1 + 2*f2))",
+    "notes": "Use the supplied formula directly; add no f1=0 or small-log imputation rules. A zero denominator in either quotient yields IEEE NaN, including n=0, a single singleton trace, or f1=f2=0.",
+    "source_paper": "Kabierski, M., Richter, M., & Weidlich, M. (2023). Addressing the log representativeness problem using species discovery. ICPM 2023. https://doi.org/10.1109/ICPM60904.2023.10272004",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "1 - (f1/n) * (1 - 2 f2 / ((n-1) f1 + 2 f2))",
+    "catalog_notes": "n = number of traces. Coverage estimator as in Kabierski et al. / SpeciAL4PM.",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log"
+  },
+  "df_completeness": {
+    "meaning": "variant_completeness computed with directly-follows pairs as species",
+    "catalog_group": "Experimental Log",
+    "formula": "|D_L| / (|D_L| + f1_DF*(f1_DF-1)/(2*(f2_DF+1)))",
+    "notes": "Bias-corrected abundance-based Chao1. Ordered adjacent activity pairs; include self-loops, exclude synthetic START/END. Occurrence counts are abundances. No observed pair gives NaN.",
+    "source_paper": "Kabierski, M., Richter, M., & Weidlich, M. (2023). Addressing the log representativeness problem using species discovery. ICPM 2023. https://doi.org/10.1109/ICPM60904.2023.10272004",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "|D_L| / S_chao1(directly-follows pairs)",
+    "catalog_notes": "Species = distinct adjacent activity pairs; abundance = occurrence counts.",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log"
+  },
+  "log_interleaving_pair_ratio": {
+    "meaning": "Share of co-occurring activity pairs seen in both orders anywhere in a trace (eventually-follows based)",
+    "catalog_group": "Experimental Log",
+    "formula": "|{unordered {a,b} in U_L: a eventually-follows b and b eventually-follows a}| / |U_L|; NaN if |U_L|=0",
+    "notes": "Unordered distinct activity pairs that co-occur in at least one trace. Eventually-follows is existential across trace event positions, with both directions allowed within one trace. Exclude self-relations and boundaries; repeated variants do not change evidence. No co-occurring pair gives IEEE NaN.",
+    "source_paper": "Weidlich, M., Polyvyanyy, A., Desai, N., & Mendling, J. (2010). Process compliance measurement based on behavioural profiles. CAiSE 2010, LNCS 6051, 499-514. https://doi.org/10.1007/978-3-642-13094-6_38",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "|{(a,b) : a before b and b before a in some traces}| / |co-occurring pairs|",
+    "catalog_notes": "Log behavioural profile, interleaving relation (Weidlich et al. 2010, Defs. 6-7). Long-distance view that directly-follows misses.",
+    "implementation_source": "feature_extraction/event_log.py",
+    "group": "event_log"
+  },
+  "model_places": {
+    "meaning": "Model places",
+    "catalog_group": "Experimental Model",
+    "formula": "|P|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_transitions": {
+    "meaning": "Model transitions",
+    "catalog_group": "Experimental Model",
+    "formula": "|T|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_silent_transitions": {
+    "meaning": "Model silent transitions",
+    "catalog_group": "Experimental Model",
+    "formula": "|T_tau|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_unique_activity_labels": {
+    "meaning": "Model unique activity labels",
+    "catalog_group": "Experimental Model",
+    "formula": "|B|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_arcs": {
+    "meaning": "Model arcs",
+    "catalog_group": "Experimental Model",
+    "formula": "|E|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_source_places": {
+    "meaning": "Model source places",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{p in P}1[indeg(p)=0]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_sink_places": {
+    "meaning": "Model sink places",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{p in P}1[outdeg(p)=0]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_initial_tokens": {
+    "meaning": "Model initial tokens",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_p IM(p)",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_final_tokens": {
+    "meaning": "Model final tokens",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_p FM(p)",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_place_splits": {
+    "meaning": "Model place splits",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{p in P}1[outdeg(p)>1]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_place_joins": {
+    "meaning": "Model place joins",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{p in P}1[indeg(p)>1]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_transition_splits": {
+    "meaning": "Model transition splits",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{t in T}1[outdeg(t)>1]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_transition_joins": {
+    "meaning": "Model transition joins",
+    "catalog_group": "Experimental Model",
+    "formula": "sum_{t in T}1[indeg(t)>1]",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Direct paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_weak_components": {
+    "meaning": "Model weak components",
+    "catalog_group": "Experimental Model",
+    "formula": "number of connected components of undirected(G)",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_in_degree_std": {
+    "meaning": "Model in degree std",
+    "catalog_group": "Experimental Model",
+    "formula": "sqrt(mean((x-mean(X))^2))",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. X=[indeg(v) for v in U]; std uses ddof=0.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_in_degree_max": {
+    "meaning": "Model in degree max",
+    "catalog_group": "Experimental Model",
+    "formula": "max(X)",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. X=[indeg(v) for v in U]; std uses ddof=0.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_out_degree_std": {
+    "meaning": "Model out degree std",
+    "catalog_group": "Experimental Model",
+    "formula": "sqrt(mean((x-mean(X))^2))",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. X=[outdeg(v) for v in U]; std uses ddof=0.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_out_degree_max": {
+    "meaning": "Model out degree max",
+    "catalog_group": "Experimental Model",
+    "formula": "max(X)",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. X=[outdeg(v) for v in U]; std uses ddof=0.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_cyclic_components": {
+    "meaning": "Model cyclic components",
+    "catalog_group": "Experimental Model",
+    "formula": "|{C in SCC(G): |C|>1 or C contains a self-loop}|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Implementation adaptation of a paper metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_cyclic_node_fraction": {
+    "meaning": "Model cyclic node fraction",
+    "catalog_group": "Experimental Model",
+    "formula": "|union of cyclic SCCs|/n",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Paper-concept-derived metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_silent_transition_fraction": {
+    "meaning": "Model silent transition fraction",
+    "catalog_group": "Experimental Model",
+    "formula": "|T_tau|/|T|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Paper-concept-derived metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "model_duplicate_visible_label_fraction": {
+    "meaning": "Model duplicate visible label fraction",
+    "catalog_group": "Experimental Model",
+    "formula": "(|T_vis|-|B|)/|T_vis|",
+    "notes": "Petri net: P=places, T=transitions, E=arcs; graph nodes U=P union T, n=|U|. T_vis contains transitions with a non-null label; T_tau=T minus T_vis; B=set of distinct visible labels. Initial/final markings are IM/FM. Zero denominator returns 0. Cyclic SCCs include singleton self-loops. E_graph is the unique edge set of the directed graph.",
+    "source_paper": "Paper-concept-derived metric; Polancic & Cegnar, \"Complexity Metrics for Process Models: A Systematic Literature Review\"; https://www.sciencedirect.com/science/article/pii/S0920548916302276",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "process_model"
+  },
+  "connector_mismatch": {
+    "meaning": "Imbalance between split and join arcs (C_MM)",
+    "catalog_group": "Experimental Model",
+    "formula": "|sum xor-split out-arcs - sum xor-join in-arcs| + |sum and-split out-arcs - sum and-join in-arcs|",
+    "notes": "Connectors: xor-split/join = place with >1 out/in arcs; and-split/join = transition with >1 out/in arcs.",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model"
+  },
+  "connector_heterogeneity": {
+    "meaning": "Entropy of the mix of AND and XOR connectors (C_CH)",
+    "catalog_group": "Experimental Model",
+    "formula": "-sum over types {and, xor} of share * log2(share)",
+    "notes": "Shares over all connectors.",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Connector = node with in-degree >1 or out-degree >1, counting arc objects. Places are XOR, transitions are AND; a node with both split/join roles counts once. No connectors gives 0 bits."
+  },
+  "token_split": {
+    "meaning": "Degree of parallelism introduced by AND splits (C_ts)",
+    "catalog_group": "Experimental Model",
+    "formula": "sum over and-splits t of (|postset(t)| - 1)",
+    "notes": "",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Split membership uses arc-object out-degree >1; postsets are distinct output-place sets, ignoring arc multiplicity and weights."
+  },
+  "control_flow_complexity": {
+    "meaning": "Cardoso's control-flow complexity (C_CFC)",
+    "catalog_group": "Experimental Model",
+    "formula": "|and-splits| + sum over xor-split places of |postset(p)|",
+    "notes": "Correlated with extended_cardoso; let feature selection decide.",
+    "source_paper": "Cardoso, J. (2008). Business process control-flow complexity. IJWSR 5(2), 49-76. https://doi.org/10.4018/JWSR.2008040103; Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "AND split count uses arc-object out-degree >1; XOR contributions use distinct successor transition counts."
+  },
+  "separability": {
+    "meaning": "How much the model can be split at single nodes (C_sep)",
+    "catalog_group": "Experimental Model",
+    "formula": "1 - |cut vertices| / (|P| + |T| - 2)",
+    "notes": "Cut vertices on the undirected place-transition graph.",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Cut vertices of the full undirected graph, including disconnected/isolated nodes; return None if total node count <=2 because the denominator is nonpositive. Otherwise apply the formula without clipping."
+  },
+  "avg_connector_degree": {
+    "meaning": "Average number of arcs per connector (C_acd)",
+    "catalog_group": "Experimental Model",
+    "formula": "mean over connectors of (in-degree + out-degree)",
+    "notes": "",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Use the same connector node union as connector_heterogeneity. Degree counts arc objects (not weights). No connectors gives 0."
+  },
+  "non_free_choice_share": {
+    "meaning": "Share of choice places that break the free-choice property",
+    "catalog_group": "Experimental Model",
+    "formula": "|{p with >1 output transitions whose presets differ}| / |{p with >1 output transitions}|",
+    "notes": "Our data: median 9 such places for Heuristics nets, 0 for Inductive nets.",
+    "source_paper": "Desel, J., & Esparza, J. (1995). Free Choice Petri Nets. Cambridge University Press",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Choice places have >1 distinct successor transitions. Compare complete distinct input-place sets of those transitions. Zero choice places gives 0."
+  },
+  "flower_score": {
+    "meaning": "How strongly a single place acts as a flower hub that loops over most visible transitions",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "max over places p of |{t in T_vis : t in preset(p) and t in postset(p)}| / |T_vis|",
+    "notes": "Project-defined formalisation of the flower model (perfect fitness, minimal precision). Label as project-specific in the paper.",
+    "source_paper": "van der Aalst, W.M.P. (2016). Process Mining: Data Science in Action (2nd ed.). https://doi.org/10.1007/978-3-662-49851-4 (flower model); Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Model-only feature per user classification. Count visible transition identities (not unique labels) per hub place; ignore arc multiplicity and weights. No visible transitions gives 0."
+  },
+  "skippable_visible_ratio": {
+    "meaning": "Share of visible transitions that have a silent bypass with the same input and output places",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|{t in T_vis : exists tau with preset(tau)=preset(t) and postset(tau)=postset(t)}| / |T_vis|",
+    "notes": "Project-defined; captures optional (skippable) activities. Partly typical of Inductive Miner nets (algorithm proxy).",
+    "source_paper": "van der Aalst, W.M.P. (2016). Process Mining: Data Science in Action (2nd ed.). https://doi.org/10.1007/978-3-662-49851-4",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model",
+    "implementation_notes": "Model-only feature per user classification. Compare exact distinct input/output-place sets of one silent transition and one visible transition; no multi-step bypass search, enabling check or arc-weight comparison. No visible transitions gives 0."
+  },
+  "cross_connectivity": {
+    "meaning": "Average strength of path connections between nodes (C_CC)",
+    "catalog_group": "Experimental Model",
+    "formula": "1 - sum_{u != v} max({product of w(x)*w(y) over edges (x,y) of directed simple path rho from u to v} union {0}) / (|V|*(|V|-1)); w(p)=1/(|preset(p)|+|postset(p)|) for XOR places, otherwise 1",
+    "notes": "Directed graph of all places and transitions, including silent/source/sink/isolated nodes. Preset/postset cardinalities count distinct neighbors. Edges weight w(u)*w(v), path weight is edge-weight product (internal node weights multiply twice). Use the maximum path, not sum; unreachable pairs contribute 0 and diagonal pairs are excluded. Fewer than 2 nodes gives NaN. Maximum-product Dijkstra is equivalent to maximum over simple paths because all edge weights are <=1.",
+    "source_paper": "Vanderfeesten, I., et al. (2008). On a quest for good process models: the cross-connectivity metric. CAiSE 2008. https://doi.org/10.1007/978-3-540-69534-9_36; Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "1 - mean over ordered node pairs of max path weight; xor-connector places weight 1/(in+out), other nodes 1",
+    "catalog_notes": "O(n^3); nets in our data are small enough.",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model"
+  },
+  "sequentiality": {
+    "meaning": "Share of arcs that are not between connectors (C_seq)",
+    "catalog_group": "Experimental Model",
+    "formula": "1 - |{(u,v) in F: u not in C and v not in C}| / |F|; C={v: |preset(v)|>1 or |postset(v)|>1}",
+    "notes": "Complexity-oriented definition, distinct from sequentiality_ratio_dfg. Connector membership uses distinct preset/postset cardinalities for both places and transitions. Arc objects are counted once each in numerator and denominator; weights do not multiply counts. No arcs gives NaN.",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233; Mendling, J. (2008). Metrics for Process Models. LNBIP 6. https://doi.org/10.1007/978-3-540-89224-3",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "1 - |arcs between two non-connector nodes| / |F|",
+    "catalog_notes": "Written as in Schalk & Polyvyanyy Table 1.",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model"
+  },
+  "empty_sequence_flows": {
+    "meaning": "Places linking only AND splits to AND joins (C_empty)",
+    "catalog_group": "Experimental Model",
+    "formula": "|{p in P: preset(p) subseteq AND_splits and postset(p) subseteq AND_joins}|",
+    "notes": "Use distinct-neighbor sets to identify AND splits/joins and test both subset conditions literally. Include silent transitions and source/sink places; do not require nonempty presets/postsets. An isolated place satisfies both subset conditions. Return integer 0 if no places.",
+    "source_paper": "Schalk, P., & Polyvyanyy, A. (2026). Mind the Gap (CAiSE 2026), Table 1; arXiv 2505.23233",
+    "source_workbook": "processing mining project features.xlsx",
+    "source_document": "已粘贴的文本.txt (user attachment)",
+    "catalog_formula": "|{p : preset(p) only and-splits and postset(p) only and-joins}|",
+    "catalog_notes": "",
+    "implementation_source": "feature_extraction/process_model.py",
+    "group": "process_model"
+  },
+  "playout_variant_diversity": {
+    "meaning": "playout variant diversity",
+    "catalog_group": "Simulation-based Model",
+    "formula": "|distinct completed visible variants| / N_complete; NaN if N_complete=0",
+    "notes": "Only completed runs; empty completed variants count; denominator counts completed runs with multiplicity.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "process_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "completed_only"
+  },
+  "sim_completion_share": {
+    "meaning": "sim completion share",
+    "catalog_group": "Simulation-based Model",
+    "formula": "N_complete / N_sim",
+    "notes": "All runs count in denominator. Completion requires exact final token vector; final marking wins over limits, including on the last allowed firing and at step zero.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "process_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "sim_unobserved_visible_transition_share": {
+    "meaning": "sim unobserved visible transition share",
+    "catalog_group": "Simulation-based Model",
+    "formula": "|visible transition IDs never fired in any run| / |T_vis|; NaN if |T_vis|=0",
+    "notes": "All runs, including incomplete prefixes. Count transition IDs, not labels. Not a formal dead-transition detector.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "process_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs",
+    "original_name": "sim_dead_visible_share"
+  },
+  "match_activity_log_coverage": {
+    "meaning": "Experimental log-model match feature: activity log coverage",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|A intersection B|/|A|",
+    "notes": "A=observed log activity labels; B=distinct visible model labels; c_a=log event count of activity a; M=sum_a c_a; T_vis=visible model transitions. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_activity_model_coverage": {
+    "meaning": "Experimental log-model match feature: activity model coverage",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|A intersection B|/|B|",
+    "notes": "A=observed log activity labels; B=distinct visible model labels; c_a=log event count of activity a; M=sum_a c_a; T_vis=visible model transitions. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_missing_log_event_fraction": {
+    "meaning": "Experimental log-model match feature: missing log event fraction",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "sum_{a in A minus B}c_a/M",
+    "notes": "A=observed log activity labels; B=distinct visible model labels; c_a=log event count of activity a; M=sum_a c_a; T_vis=visible model transitions. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_dfg_log_coverage": {
+    "meaning": "Experimental log-model match feature: structural dfg log coverage; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|D_L intersection D_M|/|D_L|",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_dfg_model_coverage": {
+    "meaning": "Experimental log-model match feature: structural dfg model coverage; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|D_L intersection D_M|/|D_M|",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_dfg_weighted_log_coverage": {
+    "meaning": "Experimental log-model match feature: structural dfg weighted log coverage; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "sum_{(a,b) in D_L intersection D_M} f_ab/sum_{(a,b) in D_L}f_ab",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_start_weighted_log_coverage": {
+    "meaning": "Experimental log-model match feature: structural start weighted log coverage; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "sum_{a in L_start intersection B_start}c_a/sum_{a in L_start}c_a",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0. L_start=observed case start labels, with case counts c_a. B_start=first visible labels reachable forward from positive initial-marking places.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_start_extra_label_fraction": {
+    "meaning": "Experimental log-model match feature: structural start extra label fraction; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|B_start minus L_start|/|B_start|",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0. L_start=observed case start labels, with case counts c_a. B_start=first visible labels reachable forward from positive initial-marking places.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_end_weighted_log_coverage": {
+    "meaning": "Experimental log-model match feature: structural end weighted log coverage; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "sum_{a in L_end intersection B_end}c_a/sum_{a in L_end}c_a",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0. L_end=observed case end labels, with case counts c_a. B_end=first visible labels reachable backward from positive final-marking places.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "match_structural_end_extra_label_fraction": {
+    "meaning": "Experimental log-model match feature: structural end extra label fraction; paths through tau/places, token constraints and full concurrency interleavings ignored",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|B_end minus L_end|/|B_end|",
+    "notes": "D_L=observed adjacent activity pairs without boundaries. D_M=visible-label pairs reachable along model graph paths through places/silent transitions, stopping at the first visible transition; token enabling and concurrency interleavings are ignored. f_ab=log pair frequency. These are structural proxies, not alignment scores. Zero denominator returns 0. L_end=observed case end labels, with case counts c_a. B_end=first visible labels reachable backward from positive final-marking places.",
+    "source_paper": "Paper-concept-derived metric; Adriansyah et al., \"Measuring Precision of Modeled Behavior\" and van Dongen et al., \"Alignment-based Quality Metrics in Conformance Checking\"; https://upcommons.upc.edu/bitstreams/60eb4e35-e322-45d7-a503-76f98d95ff79/download ; https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/vanDongen-EMISA16.pdf",
+    "implementation_source": "experiments/extract_unified_features.py",
+    "group": "log_model"
+  },
+  "traces_with_unmodelled_act_share": {
+    "meaning": "Share of traces containing at least one event whose activity has no visible transition in the model",
+    "catalog_group": "Experimental Log-Model Match",
+    "formula": "|{trace : exists event with activity not in B}| / N",
+    "notes": "A = log activities, B = distinct visible model labels. Each such trace cannot fit perfectly. Complements match_missing_log_event_fraction (event level). No replay needed.",
+    "source_paper": "Rozinat, A., & van der Aalst, W.M.P. (2008). Conformance checking of processes based on monitoring real behavior. Information Systems 33(1). https://doi.org/10.1016/j.is.2007.07.001; van der Aalst, W.M.P. (2016). Process Mining: Data Science in Action (2nd ed.). https://doi.org/10.1007/978-3-662-49851-4",
+    "source_workbook": "processing mining project features.xlsx",
+    "implementation_source": "feature_extraction/log_model.py",
+    "group": "log_model",
+    "implementation_notes": "Weight distinct variants by their trace frequencies, counting each trace at most once regardless of missing-event count. Empty traces count in N but not the numerator. Empty log gives 0."
+  },
+  "df_coverage_by_model_sim": {
+    "meaning": "df coverage by model sim",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "|D_L intersection D_M_sim| / |D_L|; NaN if |D_L|=0",
+    "notes": "All completed/incomplete visible prefixes; ordered adjacent pairs, self-loops retained, no synthetic boundaries or cross-trace pairs; no frequency weighting.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "df_coverage_weighted_sim": {
+    "meaning": "df coverage weighted sim",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "sum_{d in D_L intersection D_M_sim} freq_L(d) / sum_{d in D_L} freq_L(d); NaN if denominator=0",
+    "notes": "Same DF relation convention. Weight only by real-log occurrence counts; simulation frequency is not a weight.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "model_df_unseen_ratio_sim": {
+    "meaning": "model df unseen ratio sim",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "|D_M_sim minus D_L| / |D_M_sim|; NaN if |D_M_sim|=0",
+    "notes": "Same DF convention, including pairs involving model labels absent from the log; simulated relation categories are counted once.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "footprint_cell_agreement": {
+    "meaning": "footprint cell agreement",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "1 - |{(a,b) in U x U: rel_L(a,b) != rel_M(a,b)}| / |U|^2; U=A_L union all visible model labels; NaN if |U|=0",
+    "notes": "All prefixes. Universe includes unfired visible model labels. Ordered cells including diagonals; diagonal SL iff a self-loop occurs. Off-diagonal relations are forward/reverse/parallel/#. Jointly absent cells count as agreements; no correction for large absent regions.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "parallel_relation_jaccard": {
+    "meaning": "parallel relation jaccard",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "|P_L intersection P_M| / |P_L union P_M| for unordered distinct bidirectional DF pairs; 1 if both empty",
+    "notes": "All prefixes, distinct unordered a != b pairs with both direct orders; not eventually-follows, no self-relations, no frequency weights. Evidence may come from different traces.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs"
+  },
+  "ef_coverage_by_model_sim": {
+    "meaning": "ef coverage by model sim",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "|E_L intersection E_M_sim| / |E_L| for distinct ordered non-reflexive eventually-follows pairs; NaN if |E_L|=0",
+    "notes": "Project-defined behavioural matching coverage, not Weidlich execution order compliance. All prefixes; both adjacent and distant event positions, same-trace evidence only, both directions may come from one trace, exclude self-relations and boundaries.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "all_runs",
+    "original_name": "execution_order_compliance"
+  },
+  "playout_variant_hit_rate": {
+    "meaning": "playout variant hit rate",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "|distinct completed simulated variants intersection V_L| / |distinct completed simulated variants|; NaN if no completed variants",
+    "notes": "Only distinct completed simulated visible variants, including legal empty variants. Compare exact ordered label sequences against real-log variants. Incomplete prefixes never enter this numerator or denominator.",
+    "source_paper": "User-provided shared simulation protocol and mathematical definitions",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "completed_only"
+  },
+  "match_sim_mean_trace_length_ratio": {
+    "meaning": "Mean length of completed simulated visible traces relative to all real-log traces",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "mean_completed_visible_trace_length / mean_real_log_trace_length",
+    "notes": "Reuse the existing shared simulation batch. Completed runs only; preserve duplicate trace frequencies and valid empty completed traces. Count visible events, including repetitions, but not silent firings. Reference distribution includes all real-log traces, including empty traces. Empty real log, no completed runs, or zero real-log mean length gives IEEE NaN. No extra simulation, resampling, alignment or activity/order matching.",
+    "source_paper": "User-provided trace-length matching mathematical definitions",
+    "source_document": "已粘贴的文本.txt (trace length matching user attachment)",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "completed_only"
+  },
+  "match_sim_trace_length_wasserstein_normalized": {
+    "meaning": "Completed simulated vs real trace-length Wasserstein-1 distance normalized by the real-log mean",
+    "catalog_group": "Simulation-based Log-Model",
+    "formula": "W1(real_log_trace_length_distribution, completed_simulated_visible_trace_length_distribution) / mean_real_log_trace_length",
+    "notes": "Reuse the existing shared simulation batch. Completed runs only; preserve duplicate trace frequencies and valid empty completed traces. Count visible events, including repetitions, but not silent firings. Reference distribution includes all real-log traces, including empty traces. Empty real log, no completed runs, or zero real-log mean length gives IEEE NaN. No extra simulation, resampling, alignment or activity/order matching.",
+    "source_paper": "User-provided trace-length matching mathematical definitions",
+    "source_document": "已粘贴的文本.txt (trace length matching user attachment)",
+    "implementation_source": "feature_extraction/simulation_features.py",
+    "group": "log_model",
+    "requires_simulation": true,
+    "simulation_protocol_version": "1.0.0",
+    "run_scope": "completed_only",
+    "implementation_notes": "Project-specific normalization by real-log mean; raw W1 is computed internally by integrating the empirical CDF gap over histogram support intervals, without expanding frequencies. Unequal trace counts are allowed. Nonnegative and not upper-bounded by 1. The raw distance is not added as a separate feature."
+  }
+}
