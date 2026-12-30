@@ -56,7 +56,6 @@ uv sync --locked
 The dataset-construction package documents its entry points and requirements in:
 
 - [`dataset_pipeline/README.md`](dataset_pipeline/README.md)
-- [`dataset_pipeline/README.repository.md`](dataset_pipeline/README.repository.md)
 - [`dataset_pipeline/AGENTS.md`](dataset_pipeline/AGENTS.md)
 
 ## End-to-end reproduction from raw event logs
